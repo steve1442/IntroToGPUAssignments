@@ -15,19 +15,6 @@ cd scripts
 
 Every mode prints `passed` on success and saves its logs under `results/` (`results/benchmark.csv` collects the speedups). `ARCH=sm_86 ./build.sh` targets a different GPU (also set `TORCH_CUDA_ARCH_LIST`, e.g. `8.6`, for the PyTorch extension).
 
-## Files
-
-| File | What it does |
-|---|---|
-| `ik_batch.cu` | CUDA IK solver (FK, Jacobian, 6×6 Cholesky, LM loop, restarts) and the standalone GPU benchmark |
-| `ik_torch_ext.cu` | PyTorch binding: `ik.solve(target, q, ...)` and `ik.fk(q)` on GPU tensors |
-| `ik_rl.py` | Batched reaching environment + PPO training, and `--eval` for a saved policy |
-| `reach_policy.pt` | Trained policy (300 PPO iterations, 4096 envs) |
-| `cpu_ref/ik_cpu_ref.cpp` | CPU build of the kernel: tests, CPU benchmark, convergence sweep, C API |
-| `cpu_ref/host_shim/cuda_runtime.h` | Minimal stand-in for the CUDA headers so g++ can compile the kernel |
-| `tools/eval_policy_cpu.py` | Evaluate `reach_policy.pt` with numpy + the CPU reference (no GPU, no PyTorch needed) |
-| `assignment_config.yaml`, `scripts/build.sh`, `scripts/run.sh`, `Makefile` | Submission config and build / run scripts |
-
 ## Requirements
 
 * NVIDIA GPU and driver, CUDA Toolkit (`nvcc`) matching your PyTorch build
