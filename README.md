@@ -32,14 +32,16 @@ Every mode prints `passed` on success and saves its logs under `results/` (`resu
 
 * NVIDIA GPU and driver, CUDA Toolkit (`nvcc`) matching your PyTorch build
 * `g++` with OpenMP, GNU `make`
-* Python 3 with `numpy`; a **CUDA build** of `torch` and `ninja` for RL training (`requirements.txt`; `./run.sh train` explains what is missing if CUDA PyTorch is not found)
+* Needed only to run the Python RL portion 
+  * Python 3 with `numpy`; a **CUDA build** of `torch` and `ninja` for RL training (`requirements.txt`; `./run.sh train` explains what is missing if CUDA PyTorch is not found)
 
 ## Exactly the steps I used to run my code 
-# (Note python dependencies except pyyaml are needed for the RL training and isnt really part of the actual GPU code)
-
+### (Note python dependencies except pyyaml are needed for the RL training and isnt really part of the actual GPU code)
+```
 python3 -m venv .venv
 source .venv/bin/activate
 pip install pyyaml
 python3 -m pip install ninja numpy
 python3 -m pip install torch --index-url https://download.pytorch.org/whl/cu126
 ./run_assignments.sh assignment_config.yaml
+```
