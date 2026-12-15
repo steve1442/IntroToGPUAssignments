@@ -1,0 +1,18 @@
+folder: ./scripts
+build:
+  - target: default
+run:
+  # [mode, args...]
+  #   test                                    CPU correctness tests of ik_kernel
+  #   bench <envs> <goal spread rad> <restarts>  GPU vs CPU IK benchmark
+  #   sweep <envs>                            convergence vs spread / iterations / restarts
+  #   train <envs> <PPO iterations>           train the reach policy, then evaluate it
+  #   eval  <goal box half-width m>           evaluate reach_policy.pt
+  - [test]
+  - [bench, 65536, 0.5, 0]
+  - [bench, 65536, 2.0, 0]
+  - [bench, 65536, 2.0, 16]
+  - [sweep, 16384]
+  - [train, 4096, 300]
+  - [eval, 0.12]
+  - [eval, 0.3]
